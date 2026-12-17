@@ -1,6 +1,6 @@
 {
   "name": "dsh-short-drama-kb",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Short-drama knowledge base for DeepSeek Harness: a self-updating, locally stored production playbook with search, reading, and verified-experience capture.",
   "type": "module",
   "license": "MIT",

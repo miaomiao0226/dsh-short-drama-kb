@@ -119,7 +119,7 @@ const tool = {
   output: OUTPUT,
   isConcurrencySafe: (args) => !['learn', 'note'].includes(args?.op),
   async execute(args) {
-    try { return { text: await run(args) } }
+    try { return await run(args) }
     catch (error) { return { text: `短剧知识库操作失败：${error instanceof Error ? error.message : String(error)}` } }
   },
 }
@@ -133,7 +133,7 @@ async function run(args) {
     const verified = await headings(root, '_持续学习/已验证经验.md', 'L')
     const pending = await headings(root, '_持续学习/待验证观察.md', 'O')
     const recent = verified.slice(-3).reverse().map((x) => `${x.id} ${x.title}`).join('\n')
-    return { text: `短剧知识库工作副本：${root}\n主产线：ComfyUI + Toonflow；本地优先、云端默认关闭。\n规则：先读 00_必读_自进化学习协议.md 与 _持续学习/已验证经验.md 最新条目；新经验已验证→learn，未复测→note。\n正文：${docs.join('、')}\n已验证经验 ${verified.length} 条；最近：${recent || '无'}\n待验证观察 ${pending.length} 条（不得当成规则）。\n下一步：用 action=search 或 action=read 读与当前任务相关的正文。` }
+    return { text: `短剧知识库工作副本：${root}\n主产线：ComfyUI + Toonflow；本地优先、云端默认关闭。\n规则：先读 00_必读_自进化学习协议.md 与 _持续学习/已验证经验.md 最新条目；新经验已验证→learn，未复测→note。\n正文：${docs.join('、')}\n已验证经验 ${verified.length} 条；最近：${recent || '无'}\n待验证观察 ${pending.length} 条（不得当成规则）。\n下一步：用 op=search 或 op=read 读与当前任务相关的正文。` }
   }
   if (op === 'search') {
     const q = clean(args.query, 200).toLowerCase()
@@ -157,7 +157,7 @@ async function run(args) {
     }
     hits.sort((a, b) => b.score - a.score || a.rel.localeCompare(b.rel) || a.line - b.line)
     const top = hits.slice(0, 8)
-    if (!top.length) return { text: `未检索到：${q}。可换同义词、拆成更短的关键词，或 action=start 查看文档名。` }
+    if (!top.length) return { text: `未检索到：${q}。可换同义词、拆成更短的关键词，或 op=start 查看文档名。` }
     return { text: `检索「${q}」命中 ${hits.length}${hits.length >= 120 ? '+' : ''} 行，显示前 ${top.length} 条（按相关度）：\n` + top.map((h) => `${h.rel}:${h.line} ｜ ${h.snippet}`).join('\n') }
   }
   if (op === 'read') {
@@ -166,7 +166,7 @@ async function run(args) {
     const target = path.resolve(root, rel)
     if (!target.startsWith(root + path.sep)) return { text: '路径越出知识库范围，已拒绝。' }
     let lines
-    try { lines = (await readText(target)).split(/\r?\n/) } catch { return { text: `读不到文档：${rel}。先用 action=start 或 search 找路径。` } }
+    try { lines = (await readText(target)).split(/\r?\n/) } catch { return { text: `读不到文档：${rel}。先用 op=start 或 op=search 找路径。` } }
     const start = Math.max(1, Math.trunc(Number(args.offset) || 1))
     const count = Math.min(240, Math.max(1, Math.trunc(Number(args.limit) || 100)))
     const end = Math.min(lines.length, start + count - 1)
@@ -206,6 +206,7 @@ async function run(args) {
 }
 
 export const name = 'short-drama-kb'
+export const inject = ['tools', 'systemPrompt']
 export function apply(ctx, config = {}) {
   const configured = clean(config?.knowledgeDir, 1000)
   rootConfig.value = configured ? path.resolve(configured) : defaultRoot
