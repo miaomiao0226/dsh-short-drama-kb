@@ -1,0 +1,143 @@
+{
+ "prompt": {
+  "1": {
+   "class_type": "CheckpointLoaderSimple",
+   "inputs": {
+    "ckpt_name": "flux1-dev-fp8.safetensors"
+   }
+  },
+  "2": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "cinematic 3D Chinese anime film still, the same teenage boy in dark navy school blazer with white piping trim, gold buttons and silver chest badge, white shirt, navy tie, dark trousers, black shoes, fluffy black hair, calm clean anime face, walking forward mid-stride with one foot lifted, natural walking pose, cold teal rim light, photorealistic anime shading, crisp detailed fabric, sharp focus",
+    "clip": [
+     "1",
+     1
+    ]
+   }
+  },
+  "3": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "photorealistic real human, deformed face, extra fingers, faceless, blurry, low quality, watermark, text, flat 2d cartoon, boxy robot body, floating limbs, severed body, halved body",
+    "clip": [
+     "1",
+     1
+    ]
+   }
+  },
+  "4": {
+   "class_type": "FluxGuidance",
+   "inputs": {
+    "conditioning": [
+     "2",
+     0
+    ],
+    "guidance": 3.5
+   }
+  },
+  "5": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "src_sc08_f.png"
+   }
+  },
+  "6": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "mask_sc08_walk.png"
+   }
+  },
+  "7": {
+   "class_type": "ImageToMask",
+   "inputs": {
+    "image": [
+     "6",
+     0
+    ],
+    "channel": "red"
+   }
+  },
+  "8": {
+   "class_type": "VAEEncode",
+   "inputs": {
+    "pixels": [
+     "5",
+     0
+    ],
+    "vae": [
+     "1",
+     2
+    ]
+   }
+  },
+  "9": {
+   "class_type": "SetLatentNoiseMask",
+   "inputs": {
+    "samples": [
+     "8",
+     0
+    ],
+    "mask": [
+     "7",
+     0
+    ]
+   }
+  },
+  "10": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "seed": 771205,
+    "steps": 26,
+    "cfg": 1.0,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "positive": [
+     "4",
+     0
+    ],
+    "negative": [
+     "3",
+     0
+    ],
+    "latent_image": [
+     "9",
+     0
+    ],
+    "denoise": 0.88
+   }
+  },
+  "11": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "10",
+     0
+    ],
+    "vae": [
+     "1",
+     2
+    ]
+   }
+  },
+  "12": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "11",
+     0
+    ],
+    "filename_prefix": "inpaint_sc08_t"
+   }
+  }
+ },
+ "_wf_name": "11_局部重绘_inpaint_flux.json",
+ "_usage_note": "flux 局部修复",
+ "params": {
+  "note": "参数以 prompt 节点内 widgets_values 为准，未单独抽参"
+ }
+}

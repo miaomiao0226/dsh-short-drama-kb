@@ -1,0 +1,115 @@
+{
+ "prompt": {
+  "1": {
+   "class_type": "CheckpointLoaderSimple",
+   "inputs": {
+    "ckpt_name": "flux1-dev-fp8.safetensors"
+   }
+  },
+  "2": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "cinematic 3D anime film still, Chinese animation movie style, a modern high school corridor at night, a teenage Chinese boy with fluffy black hair wearing a dark navy school blazer with white piping trim and gold buttons, white shirt and navy tie, walking down the corridor, cold teal LED light strips on the ceiling, wet reflective floor tiles, strong perspective, shallow depth of field, volumetric light, subtle film grain, extremely detailed, clean skin, sharp focus",
+    "clip": [
+     "1",
+     1
+    ]
+   }
+  },
+  "3": {
+   "class_type": "CLIPTextEncode",
+   "inputs": {
+    "text": "photorealistic real human, deformed face, extra fingers, blurry, low quality, watermark, text, cartoon flat 2d, oversaturated",
+    "clip": [
+     "1",
+     1
+    ]
+   }
+  },
+  "4": {
+   "class_type": "FluxGuidance",
+   "inputs": {
+    "conditioning": [
+     "2",
+     0
+    ],
+    "guidance": 3.5
+   }
+  },
+  "5": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "whitebox_sc01_f.png"
+   }
+  },
+  "6": {
+   "class_type": "VAEEncode",
+   "inputs": {
+    "pixels": [
+     "5",
+     0
+    ],
+    "vae": [
+     "1",
+     2
+    ]
+   }
+  },
+  "7": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "seed": 20261121,
+    "steps": 20,
+    "cfg": 1.0,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "positive": [
+     "4",
+     0
+    ],
+    "negative": [
+     "3",
+     0
+    ],
+    "latent_image": [
+     "6",
+     0
+    ],
+    "denoise": 0.72
+   }
+  },
+  "8": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "7",
+     0
+    ],
+    "vae": [
+     "1",
+     2
+    ]
+   }
+  },
+  "9": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "8",
+     0
+    ],
+    "filename_prefix": "reface_sc01_f"
+   }
+  }
+ },
+ "client_id": "reface1",
+ "_wf_name": "10_换脸_reface_flux.json",
+ "_usage_note": "flux 局部换脸/重绘",
+ "params": {
+  "note": "参数以 prompt 节点内 widgets_values 为准，未单独抽参"
+ }
+}

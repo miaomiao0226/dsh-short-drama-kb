@@ -1,0 +1,40 @@
+# 生成参数（执行时照抄，不写进提示词正文）
+# unet      minimax_h3_ref2va_pruned_int8_convrot.safetensors
+# lora[0]   minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors  x1.0
+# lora[1]   MiniMax-H3_Ref2VA-CrossView-Warp_v1_3500.safetensors             x0.5
+# steps     8        sampler res_multistep       scheduler simple
+# shift     video 6.0 / audio 3.0                cfg 1（无负面分支）
+# size      1344x768（官方原生 16:9）            fps 24
+# ref-size  max      帧网格 17k+5
+# refs      1=女主脸特写 2=场景卡 3=男主脸特写 4=女主五视图 5=男主五视图
+# ---------------------------------------------------------------
+subject_definitions:
+<Picture 1> is the woman's face close-up, defining her eye shape, brow line, nose, lip shape and skin surface.
+<Picture 2> is the woman's character sheet, five angles of the same person, defining her build, her long black half-up hair and her overall proportion.
+<Picture 3> is the man's face close-up, defining his brow ridge, eye shape, nose bridge, jaw line and skin surface.
+<Picture 4> is the man's character sheet, five angles of the same person, defining his build and his short black crop.
+<Picture 5> is the bedroom, defining the room this shot takes place in.
+<Subject 1> is the woman in <Picture 1> and <Picture 2>, preserving her facial identity, her long black half-up hair, her porcelain skin and her white cotton slip dress.
+<Subject 2> is the man in <Picture 3> and <Picture 4>, preserving his facial identity, his short black crop, his porcelain skin and his white cotton T-shirt.
+<Subject 3> is the room in <Picture 5>.
+
+summary:
+[reference generation] A horizontal ten point four second single across two set-ups. The woman wakes in a panic beside a man she married the day before, and he lifts his head from the pillow to ask what happened.
+
+retention_analysis:
+<Subject 1>: fully_preserved — her eye shape, brow line, nose, lip shape, jaw line, long black half-up hair, porcelain skin tone, under-eye shading and cheek shading stay exactly as in <Picture 1> and <Picture 2> across every frame.
+<Subject 2>: fully_preserved — his brow ridge, eye shape, nose bridge, jaw line, short black crop and porcelain skin tone stay exactly as in <Picture 3> and <Picture 4> across every frame.
+<Subject 3>: fully_preserved — the white sheer curtain, the pale-grey washed cotton-linen bedding, the low pale-grey fabric headboard pad and the pale wood laminate floor stay exactly as in <Picture 5>.
+
+detailed_description:
+A next-generation three-dimensional character render finished like high-resolution digital painting, in the register of Korean digital illustration met by 3D game-character rendering, one high-praised CG portrait where the figures are refined to the edge of the unreal while the anatomy stays fully correct. Horizontal 16:9 frame, morning light through one sheer curtain.
+
+[Shot 1] A close shot frames the woman's cheek against a pale-grey pillow, her lashes pressed shut, the frame cutting at her brow and her jaw so her face fills four fifths of the picture. Her eyes snap wide open, her pupils contract, her lashes flick once, and she pushes herself up on both hands; the duvet slides to her waist. She sits rigid, hair fallen across her cheek, shoulders lifted high, her chest rising fast, her gaze sweeping the corners of the room in small jumps. The camera starts tight on her cheek, tilts up and pulls out with large amplitude at fast speed as she sits up, settling into a medium shot with her upper body centred. The camera holds a static shot while her gaze travels.
+
+At 00:06.400, the camera cuts to a close shot of the man from the collarbone up, framed at her seated eye height on a slightly low angle. He is propped on one elbow beside her, the duvet low across his waist, his white cotton T-shirt creased across the chest, his chin lifted and his eyes still heavy with sleep. A faint relaxed curve sits at the corner of his mouth. He speaks low and hoarse, the words almost under his breath: <d>[Chinese] 老婆，怎么了？</d> The camera holds a static shot to the last frame.
+
+overall_soundscape:
+A faint continuous room tone with one distant bird beyond the glass. The duvet drags across the sheet as she sits up, the bed frame gives one light knock, and a single dry swallow lands close to the microphone. His breath comes slow and long underneath.
+
+non_diegetic_music:
+N/A

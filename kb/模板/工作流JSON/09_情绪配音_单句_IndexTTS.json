@@ -1,0 +1,58 @@
+{
+ "_comment": "情绪配音 · 单句模板（IndexTTS-2.5 本地，emotion_description 控制语气）",
+ "_usage": {
+  "参考音": "input/ref_voice.mp3（音色克隆源，换人设就换它）",
+  "情绪": "emotion_description 用自然语言写语气，例如 压抑的愤怒，从牙缝里挤出 / 居高临下的轻蔑，语速慢，尾字下压",
+  "标点": "文本标点直接影响断句与语气，逗号短停、句号收尾、省略号拖音，文档里已按口播习惯逐句校过",
+  "输出": "SaveAudio 落 flac 到 output/audio/"
+ },
+ "prompt": {
+  "1": {
+   "class_type": "LoadAudio",
+   "inputs": {
+    "audio": "ref_voice.mp3"
+   }
+  },
+  "2": {
+   "class_type": "IndexTTS25EmotionTextNode",
+   "inputs": {
+    "text": "{{TEXT}}",
+    "reference_audio": [
+     "1",
+     0
+    ],
+    "lang": "ZH",
+    "duration_factor": 1.0,
+    "do_sample_mode": "on",
+    "temperature": 0.8,
+    "top_p": 0.8,
+    "top_k": 30,
+    "num_beams": 3,
+    "repetition_penalty": 10.0,
+    "length_penalty": 0.0,
+    "max_mel_tokens": 1500,
+    "max_tokens_per_sentence": 120,
+    "interval_silence_ms": 200,
+    "text_normalization": true,
+    "seed": 0,
+    "emotion_description": "{{EMOTION}}",
+    "emotion_weight": 0.65
+   }
+  },
+  "3": {
+   "class_type": "SaveAudio",
+   "inputs": {
+    "audio": [
+     "2",
+     0
+    ],
+    "filename_prefix": "{{PREFIX}}"
+   }
+  }
+ },
+ "_wf_name": "09_情绪配音_单句_IndexTTS.json",
+ "_usage_note": "单句情绪配音，音色克隆",
+ "params": {
+  "note": "参数以 prompt 节点内 widgets_values 为准，未单独抽参"
+ }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "dsh-short-drama-kb",
+  "version": "1.0.0",
+  "description": "Short-drama knowledge base for DeepSeek Harness: a self-updating, locally stored production playbook with search, reading, and verified-experience capture.",
+  "type": "module",
+  "license": "MIT",
+  "author": "miaomiao0226",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miaomiao0226/dsh-short-drama-kb.git"
+  },
+  "homepage": "https://github.com/miaomiao0226/dsh-short-drama-kb#readme",
+  "bugs": {
+    "url": "https://github.com/miaomiao0226/dsh-short-drama-kb/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "kb"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "short-drama",
+    "comfyui",
+    "toonflow",
+    "knowledge-base",
+    "agent-memory"
+  ]
+}

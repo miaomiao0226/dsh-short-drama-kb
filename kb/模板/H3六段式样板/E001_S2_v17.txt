@@ -1,0 +1,40 @@
+# 生成参数（执行时照抄，不写进提示词正文）
+# unet      minimax_h3_ref2va_pruned_int8_convrot.safetensors
+# lora[0]   minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors  x1.0
+# lora[1]   MiniMax-H3_Ref2VA-CrossView-Warp_v1_3500.safetensors             x0.5
+# steps     8        sampler res_multistep       scheduler simple
+# shift     video 6.0 / audio 3.0                cfg 1（无负面分支）
+# size      1344x768（官方原生 16:9）            fps 24
+# ref-size  max      帧网格 17k+5
+# refs      1=女主脸特写 2=场景卡 3=男主脸特写 4=女主五视图 5=男主五视图
+# ---------------------------------------------------------------
+subject_definitions:
+<Picture 1> is the woman's face close-up, defining her eye shape, brow line, nose, lip shape and skin surface.
+<Picture 2> is the woman's character sheet, five angles of the same person, defining her build, her long black half-up hair and her overall proportion.
+<Picture 3> is the man's face close-up, defining his brow ridge, eye shape, nose bridge, jaw line and skin surface.
+<Picture 4> is the man's character sheet, five angles of the same person, defining his build and his short black crop.
+<Picture 5> is the bedroom, defining the room this shot takes place in.
+<Subject 1> is the woman in <Picture 1> and <Picture 2>, preserving her facial identity, her long black half-up hair, her porcelain skin and her white cotton slip dress.
+<Subject 2> is the man in <Picture 3> and <Picture 4>, preserving his facial identity, his short black crop, his porcelain skin and his white cotton T-shirt.
+<Subject 3> is the room in <Picture 5>.
+
+summary:
+[reference generation] A horizontal ten point four second single held across two set-ups. The man pushes himself up and teases her about the wedding they registered the day before, then the film cuts to an over-the-shoulder angle where she answers him in a very small voice.
+
+retention_analysis:
+<Subject 2>: fully_preserved — his brow ridge, eye shape, nose bridge, jaw line, short black crop and porcelain skin tone stay exactly as in <Picture 3> and <Picture 4> across every frame.
+<Subject 1>: fully_preserved — her eye shape, brow line, nose, lip shape, jaw line, long black half-up hair, porcelain skin tone, under-eye shading and cheek shading stay exactly as in <Picture 1> and <Picture 2> across every frame.
+<Subject 3>: fully_preserved — the white sheer curtain, the pale-grey washed cotton-linen bedding, the low pale-grey fabric headboard pad and the pale wood laminate floor stay exactly as in <Picture 5>.
+
+detailed_description:
+A next-generation three-dimensional character render finished like high-resolution digital painting, in the register of Korean digital illustration met by 3D game-character rendering, one high-praised CG portrait where the figures are refined to the edge of the unreal while the anatomy stays fully correct. Horizontal 16:9 frame, morning light through one sheer curtain.
+
+[Shot 1] A close shot frames the man from the collarbone up on a slightly low angle, composed on him alone with the pale-grey pillow, the white wall and the sheer curtain behind him, his head and shoulders filling the upper two thirds. He lies propped on his right elbow, chin lifted, eyes on a point low and to the left of the lens. From 00:00.600 he pushes himself up on both arms in one slow unhurried move, the duvet sliding to his waist, his shoulders squaring, the T-shirt pulling across his back, finishing half sat up and turned three quarters toward the lens. He speaks low and warm with a smile inside it: <d>[Chinese] 昨天刚领的证，今天就忘了？</d> One brow lifts at the end. The camera rises a few centimetres with him and settles.
+
+At 00:05.000, the camera cuts to an over-the-shoulder framing. His near shoulder and the back of his head occupy the right third of the foreground as one large soft dark mass thrown well out of focus, his face turned away from the lens. Beyond him the woman fills the left two thirds in a close shot cutting her at the collarbone, her face large and clear, the crumpled pale-grey bedding and the bright curtain light behind her. His hand rises into frame beside his own jaw and his fingers brush once along his cheek. He speaks again from the near silhouette: <d>[Chinese] 怎么，嫌我不够帅？</d> Her eyes travel across the near face and slide away, and she answers in a voice far smaller than his: <d>[Chinese] 不是，你很帅。</d> A flush climbs the rim of her ear. The camera holds a static shot to the last frame.
+
+overall_soundscape:
+A faint continuous room tone, one distant bird beyond the glass, the rustle of cotton-linen as he shifts his weight, his slow even breathing, the faint brush of a hand along a jaw, and her small uneven answer close to the microphone.
+
+non_diegetic_music:
+N/A

@@ -1,0 +1,4 @@
+- insert:
+    - id: short-drama-kb
+      name: dsh-short-drama-kb
+      config: {}

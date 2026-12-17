@@ -1,0 +1,121 @@
+{
+ "prompt": {
+  "1": {
+   "class_type": "UNETLoader",
+   "inputs": {
+    "unet_name": "qwen_image_2.1_bf16.safetensors",
+    "weight_dtype": "default"
+   }
+  },
+  "2": {
+   "class_type": "CLIPLoader",
+   "inputs": {
+    "clip_name": "qwen3.5_9b_qwen_image_2.1_pe_t2i.int8_convrot.safetensors",
+    "type": "qwen_image"
+   }
+  },
+  "3": {
+   "class_type": "VAELoader",
+   "inputs": {
+    "vae_name": "qwen_image_2.1_vae_bf16.safetensors"
+   }
+  },
+  "20": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "assets/role_A01_shenyu.png"
+   }
+  },
+  "10": {
+   "class_type": "ModelSamplingAuraFlow",
+   "inputs": {
+    "model": [
+     "1",
+     0
+    ],
+    "shift": 3.1
+   }
+  },
+  "5": {
+   "class_type": "TextEncodeQwenImage21",
+   "inputs": {
+    "clip": [
+     "2",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ],
+    "prompt": "The character sheet shows a Chinese Ming dynasty prince, red robe with gold embroidery, lean face, low brows. Render him as a single cinematic 3D CGI film still: standing in a dark wooden bedchamber, candlelight from the right side, cold blue window rim light from behind, volumetric haze, film grain, 16:9 widescreen, physically based rendering, shallow depth of field, keep face and costume identity exactly as in the reference sheet",
+    "negative_prompt": "hazy, low contrast, washed out, pastel, 2d cel shading, flat anime, cartoon, extra fingers, deformed face, text, watermark, blurry, multiple panels, character sheet grid",
+    "resolution": 1024,
+    "images": {
+     "image_1": [
+      "20",
+      0
+     ]
+    }
+   }
+  },
+  "6": {
+   "class_type": "KSampler",
+   "inputs": {
+    "model": [
+     "10",
+     0
+    ],
+    "positive": [
+     "5",
+     0
+    ],
+    "negative": [
+     "5",
+     1
+    ],
+    "latent_image": [
+     "5",
+     2
+    ],
+    "seed": 880231,
+    "steps": 24,
+    "cfg": 4.0,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1.0
+   }
+  },
+  "7": {
+   "class_type": "VAEDecode",
+   "inputs": {
+    "samples": [
+     "6",
+     0
+    ],
+    "vae": [
+     "3",
+     0
+    ]
+   }
+  },
+  "8": {
+   "class_type": "SaveImage",
+   "inputs": {
+    "images": [
+     "7",
+     0
+    ],
+    "filename_prefix": "qwen21_ref"
+   }
+  }
+ },
+ "_wf_name": "01_角色卡_五视图_qwen_21比9.json",
+ "_usage_note": "出角色卡五视图，一张图五格",
+ "params": {
+  "steps": 25,
+  "size": "2520x1088",
+  "ratio": "21:9",
+  "unet": "qwen_image_2.1_int8_convrot.safetensors",
+  "note": "五格一次出，不许分张或拼接"
+ }
+}

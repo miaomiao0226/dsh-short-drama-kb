@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Short-drama knowledge base">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17152f"/>
+      <stop offset="1" stop-color="#35225c"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff7e6"/>
+      <stop offset="1" stop-color="#ffdca8"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffcf5c"/>
+      <stop offset="1" stop-color="#ff6b6b"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="54" fill="url(#bg)"/>
+  <circle cx="206" cy="50" r="38" fill="#6c4bd1" opacity=".35"/>
+  <circle cx="42" cy="212" r="48" fill="#ff6b6b" opacity=".13"/>
+  <path d="M54 70c28-10 52-6 74 12v120c-22-18-46-22-74-12V70Z" fill="url(#page)"/>
+  <path d="M202 70c-28-10-52-6-74 12v120c22-18 46-22 74-12V70Z" fill="#fff"/>
+  <path d="M128 82v120" stroke="#b78b65" stroke-width="6" stroke-linecap="round"/>
+  <path d="M76 104c13-3 24-1 36 6M76 128c13-3 24-1 36 6M76 152c13-3 24-1 36 6" fill="none" stroke="#c3916c" stroke-width="7" stroke-linecap="round"/>
+  <path d="M150 104c13-3 24-1 36 6M150 128c13-3 24-1 36 6" fill="none" stroke="#9d7bc7" stroke-width="7" stroke-linecap="round"/>
+  <path d="m158 95 30 18-30 18Z" fill="#44326f"/>
+  <path d="m188 30 8 19 20 6-17 12 3 21-19-8-18 11 1-21-15-15 21-3Z" fill="url(#spark)" stroke="#fff3c4" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="137" cy="180" r="9" fill="#ffcf5c"/>
+  <circle cx="164" cy="196" r="6" fill="#ff8a6b"/>
+</svg>

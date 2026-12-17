@@ -1,0 +1,20 @@
+{
+  "name": "短剧知识库（自动更新，不断学习）",
+  "schema_version": 1,
+  "revision": 2,
+  "created_at": "2026-12-17T21:47:00+08:00",
+  "updated_at": "2026-12-17T22:20:41+08:00",
+  "mainline": "ComfyUI + Toonflow",
+  "counts": {
+    "已验证经验": 1,
+    "待验证观察": 1
+  },
+  "rule_entrypoints": [
+    "AGENTS.md",
+    "00_必读_自进化学习协议.md"
+  ],
+  "feeds": {
+    "已验证经验": "_持续学习/已验证经验.md",
+    "待验证观察": "_持续学习/待验证观察.md"
+  }
+}

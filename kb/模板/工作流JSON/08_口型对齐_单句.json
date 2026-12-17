@@ -1,0 +1,50 @@
+{
+ "_comment": "口型 · 单句模板（SadTalker 独立 worker，直出 mp4）",
+ "_usage": {
+  "前置": "已装 SadTalker worker：config.json 指向 D:/ComfyUI/sadtalker-venv，权重在 D:/ComfyUI/sadtalker-src",
+  "输入": "image 用正脸/半身特写（口型只对脸部生效，全身远景看不清嘴）",
+  "audio": "接 TTS 输出，或直接 LoadAudio 载已合成好的台词",
+  "preprocess": "full 保留原构图；crop 自动裁脸特写；横竖屏都不变形时优先 full",
+  "注意": "节点自带输出，不接后续；产物落 ComfyUI output 目录",
+  "显存": "SadTalker 独立进程，与 14B 视频生成同时跑会抢显存，需串行"
+ },
+ "prompt": {
+  "1": {
+   "class_type": "LoadImage",
+   "inputs": {
+    "image": "{{FACE_IMAGE}}"
+   }
+  },
+  "2": {
+   "class_type": "LoadAudio",
+   "inputs": {
+    "audio": "{{AUDIO}}"
+   }
+  },
+  "3": {
+   "class_type": "SadTalkerIsolated",
+   "inputs": {
+    "image": [
+     "1",
+     0
+    ],
+    "audio": [
+     "2",
+     0
+    ],
+    "size": 512,
+    "preprocess": "full",
+    "still": false,
+    "enhancer": "none",
+    "batch_size": 8,
+    "expression_scale": 1.1,
+    "pose_style": 0
+   }
+  }
+ },
+ "_wf_name": "08_口型对齐_单句.json",
+ "_usage_note": "单句对白口型",
+ "params": {
+  "note": "参数以 prompt 节点内 widgets_values 为准，未单独抽参"
+ }
+}
